@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mehndi: #245B3A;
+  --color-mehndi-dark: #194229;
+  --color-emerald-brand: #16734A;
+  --color-pink-brand: #D4145A;
+  --color-pink-hover: #B8104E;
+  --color-pink-light: #FCE7EF;
+  --color-cream: #FFFDF6;
+  --color-beige: #F4E8D5;
+  --color-beige-soft: #FAF4EA;
+  --color-khoya: #8B5E3C;
+  --color-gold: #C9A45C;
+  --color-ink: #20251F;
+  --color-muted: #5C6B61;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FFFDF6;
+    color: #20251F;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes splashSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-splash-spin {
+  animation: splashSpin 1.1s linear infinite;
+}
+
+@keyframes splashProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-splash-progress {
+  transform-origin: left center;
+  animation: splashProgress 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-splash-reveal {
+  animation: splashReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

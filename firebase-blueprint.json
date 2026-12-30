@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Authentic khoya or mehndi product sold by Mehar Special Khoya & Sapna Mehndi.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["special-khoya", "green-khoya", "sugar-free-khoya", "sapna-mehndi"] },
+        "collection": { "type": "string", "enum": ["khoya", "mehndi"] },
+        "shortDescription": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "ingredients": { "type": "string", "maxLength": 1000 },
+        "sweetenerInfo": { "type": "string", "maxLength": 500 },
+        "images": { "type": "array", "description": "Up to 10 image URLs or asset paths." },
+        "weights": { "type": "array", "description": "Up to 10 weight variant objects with label, grams, price, stock." },
+        "basePricePerKg": { "type": "number" },
+        "stockCount": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "sku": { "type": "string", "maxLength": 60 },
+        "specifications": { "type": "string", "maxLength": 1000 },
+        "deliveryNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "category", "collection", "images", "weights", "basePricePerKg", "stockCount", "inStock", "featured", "isActive", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile containing contact and delivery defaults.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 500 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing private delivery contact details.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "deliveryMethod": { "type": "string", "enum": ["local-transport", "tcs"] },
+        "paymentMethod": { "type": "string", "enum": ["advance-transport", "cod-pending-confirmation", "bank-transfer", "easypaisa", "jazzcash"] },
+        "paymentStatus": { "type": "string", "enum": ["awaiting-confirmation", "confirmed", "cod-subject-to-confirmation"] },
+        "items": { "type": "array", "description": "Up to 30 ordered line items." },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Dispatched", "Out for Delivery", "Delivered", "Cancelled"] },
+        "statusHistory": { "type": "array", "description": "Up to 20 status timeline updates." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "fullName", "mobile", "city", "address", "deliveryMethod", "paymentMethod", "paymentStatus", "items", "subtotal", "shippingFee", "totalAmount", "status", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Public PII-free order tracking mirror keyed by exact orderNumber.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "city": { "type": "string", "maxLength": 80 },
+        "deliveryMethod": { "type": "string", "enum": ["local-transport", "tcs"] },
+        "itemCount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Dispatched", "Out for Delivery", "Delivered", "Cancelled"] },
+        "statusHistory": { "type": "array", "description": "Up to 20 status timeline updates." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "city", "deliveryMethod", "itemCount", "totalAmount", "status", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Genuine customer review submitted by an authenticated buyer.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer support inquiry submitted through the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "subject", "message", "status", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storewide branding, banners, contact info, and shipping configuration.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 150 },
+        "brandIdentity": { "type": "string", "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheading": { "type": "string", "maxLength": 320 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "aboutStory": { "type": "string", "maxLength": 2000 },
+        "localTransportEnabled": { "type": "boolean" },
+        "localTransportFee": { "type": "number" },
+        "localTransportInstructions": { "type": "string", "maxLength": 1000 },
+        "tcsEnabled": { "type": "boolean" },
+        "tcsFee": { "type": "number" },
+        "tcsCodAvailable": { "type": "boolean" },
+        "tcsTransitNotice": { "type": "string", "maxLength": 1000 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "brandIdentity", "ownerName", "phone", "whatsappNumber", "address", "localTransportEnabled", "localTransportFee", "tcsEnabled", "tcsFee", "tcsCodAvailable", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of khoya and mehndi products; public read, admin write."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents; owner or admin read, owner profile update."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders with delivery PII; owner or admin access."
+    },
+    "/orderTracking/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Public PII-free tracking mirror keyed by exact order ID."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Authentic customer reviews linked to products."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Support inquiries submitted by verified customers; admin read."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront settings document (`store`); public read, admin write."
+    },
+    "/admins/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Protected admin role lookup documents."
+    }
+  }
+}
