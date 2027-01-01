@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BRAND_LOGO_IMAGE } from '../data/defaults';
+import { resolveOptimizedImageUrl } from './SafeImage';
 
 interface BrandLogoProps {
   logoUrl?: string;
@@ -15,7 +16,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'dark',
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
-  const src = logoUrl && logoUrl.trim() ? logoUrl : BRAND_LOGO_IMAGE;
+  const rawSrc = logoUrl && logoUrl.trim() ? logoUrl : BRAND_LOGO_IMAGE;
+  const src = resolveOptimizedImageUrl(rawSrc) || BRAND_LOGO_IMAGE;
 
   // Render crisp full horizontal wordmark logo without circular cropping
   if (!imgFailed) {
@@ -33,6 +35,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             style={{ height: heightPx }}
+            fetchPriority="high"
+            decoding="async"
             className="w-auto max-w-[88vw] sm:max-w-[360px] object-contain"
           />
         </span>
@@ -47,6 +51,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           style={{ height: heightPx }}
+          fetchPriority="high"
+          decoding="async"
           className={`w-auto object-contain mix-blend-multiply ${
             variant === 'crest'
               ? 'max-w-[90vw] sm:max-w-[400px]'

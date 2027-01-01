@@ -73,7 +73,7 @@ export const Header: React.FC = () => {
       {/* Slim announcement bar */}
       <div className="no-print bg-[#1B4A2E] text-[#FFFDF6] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
         <p className="truncate font-medium">
-          {settings.announcementText || 'Local Transport FREE · TCS Rs. 250/kg · Cash Payment Available'}
+          {settings.announcementText || 'Mehar Khoya Special · Online Delivery FREE · TCS Rs. 250/kg'}
         </p>
       </div>
 
@@ -130,7 +130,7 @@ export const Header: React.FC = () => {
                 </span>
                 <span className="text-[#D9C6A0]" aria-hidden="true">•</span>
                 <span className="font-semibold text-[#13602F] whitespace-nowrap">
-                  Local Transport {settings.localTransportFee === 0 ? 'FREE' : `Rs. ${settings.localTransportFee}`} · TCS Rs. {settings.tcsFee}/kg
+                  Online Delivery {settings.localTransportFee === 0 ? 'FREE' : `Rs. ${settings.localTransportFee}`} · TCS Rs. {settings.tcsFee}/kg
                 </span>
               </div>
 
@@ -143,7 +143,7 @@ export const Header: React.FC = () => {
                   {settings.phone}
                 </span>
                 <span className="sm:hidden text-[9px] font-semibold text-[#13602F] leading-none">
-                  Mehar · Free Local
+                  Mehar · Free Delivery
                 </span>
               </a>
             </div>

@@ -1,56 +1,50 @@
 import { Order, OrderStatus, Product, StoreSettings } from '../types/store';
 
-export const BRAND_LOGO_IMAGE =
-  '/assets/aistudio/IMG-20261230-WA0029_75f02a58.webp';
+export const BRAND_LOGO_IMAGE = '/assets/optimized/logo.webp';
 
-export const HERO_IMAGE =
-  '/src/assets/images/hero_mehar_khoya_mehndi_1798579639454.jpg';
+export const HERO_IMAGE = '/assets/optimized/hero_1.webp';
 export const HERO_SLIDES = [
   {
-    src: '/assets/aistudio/IMG-20261230-WA0011_42f300bf.webp',
+    src: '/assets/optimized/hero_1.webp',
     alt: 'Fresh Khoya, Green Khoya, and White Sugar Free Khoya',
     target: { page: 'khoya' as const },
   },
   {
-    src: '/assets/aistudio/IMG-20261230-WA0021_150d1dc1.webp',
+    src: '/assets/optimized/hero_2.webp',
     alt: 'White Sugar Free Khoya – Fresh and Pure',
     target: { page: 'product' as const, slug: 'special-sugar-free-khoya' },
   },
   {
-    src: '/assets/aistudio/IMG-20261230-WA0017_0f7c5ad8.webp',
+    src: '/assets/optimized/hero_3.webp',
     alt: 'White Sugar Free Khoya – Soft, Creamy and Freshly Made',
     target: { page: 'product' as const, slug: 'special-sugar-free-khoya' },
   },
   {
-    src: '/assets/aistudio/IMG-20261230-WA0019_bfb00357.webp',
+    src: '/assets/optimized/hero_4.webp',
     alt: 'Green Khoya Pista Flavour – Fresh and Pure',
     target: { page: 'product' as const, slug: 'premium-special-green-khoya' },
   },
 ] as const;
-export const SPECIAL_KHOYA_IMAGE =
-  '/assets/aistudio/IMG-20261230-WA0004_e256463b.webp';
-export const GREEN_KHOYA_IMAGE =
-  '/assets/aistudio/IMG-20261230-WA0007_d2b2b162.webp';
-export const SUGARFREE_KHOYA_IMAGE =
-  '/assets/aistudio/IMG-20261230-WA0009_46216d0b.webp';
-export const SAPNA_MEHNDI_IMAGE =
-  '/assets/aistudio/IMG-20261220-WA0077_43d2caa2.webp';
+export const SPECIAL_KHOYA_IMAGE = '/assets/optimized/khoya_fresh.webp';
+export const GREEN_KHOYA_IMAGE = '/assets/optimized/khoya_green.webp';
+export const SUGARFREE_KHOYA_IMAGE = '/assets/optimized/khoya_sugarfree.webp';
+export const SAPNA_MEHNDI_IMAGE = '/assets/optimized/sapna_mehndi.webp';
 
 export const DEFAULT_SETTINGS: StoreSettings = {
   businessName: 'Special New Sapna Mehndi & Mehar Special Khoya',
   brandIdentity: 'Mehar Special Khoya & Sapna Mehndi',
-  ownerName: 'Mehran Ali Mahesar',
+  ownerName: 'Sajid Ali Depar',
   phone: '0317-7730425',
   whatsappNumber: '923177730425',
-  address: 'Idris, Near Marble Shop, Bypass Road, Mehar, Sindh, Pakistan',
-  announcementText: 'Local Transport FREE · TCS Rs. 250/kg · Cash Payment Available',
+  address: 'Near CNG Pump, Bypass Road, Mehar, Sindh, Pakistan',
+  announcementText: 'Mehar Khoya Special · Online Delivery FREE · TCS Rs. 250/kg',
   heroHeadline: 'Mehar Ki Asli Mithaas Aur Mehndi Ki Khushboo',
   heroSubheading:
     'Discover Premium Khoya and Special New Sapna Mehndi Powder – Delivered to Your Doorstep.',
   heroImageUrl: HERO_IMAGE,
   logoUrl: BRAND_LOGO_IMAGE,
   aboutStory:
-    'We proudly serve customers across Pakistan from Mehar, Sindh. Led by Mehran Ali Mahesar, our shop specializes in traditional Mehar city Khoya (Mawa) and finely sifted Special New Sapna Mehndi Powder. Every order is carefully packed at our Bypass Road shop with honest pricing, clear communication, and reliable dispatch options.',
+    'We proudly serve customers across Pakistan from Mehar, Sindh. Led by Sajid Ali Depar, our shop specializes in traditional Mehar city Khoya (Mawa) and finely sifted Special New Sapna Mehndi Powder. Every order is carefully packed at our shop near CNG Pump, Bypass Road, Mehar with honest pricing, free online delivery via local transport, and direct WhatsApp confirmation at Meharkhoya.online.',
   localTransportEnabled: true,
   localTransportFee: 0,
   localTransportInstructions:
@@ -259,7 +253,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How do I contact the shop directly?',
-    a: 'You can call or message Mehran Ali Mahesar on 0317-7730425 (WhatsApp supported) or visit our shop at Idris, Near Marble Shop, Bypass Road, Mehar, Sindh, Pakistan.',
+    a: 'You can call or message Sajid Ali Depar on 0317-7730425 (WhatsApp supported), visit our shop at Near CNG Pump, Bypass Road, Mehar, Sindh, Pakistan, or order online at Meharkhoya.online.',
   },
 ];
 

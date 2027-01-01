@@ -22,7 +22,7 @@ export const LaunchSplash: React.FC = () => {
     if (phase !== 'visible') return;
     const fadeTimer = window.setTimeout(() => {
       setPhase('fading');
-    }, 2200);
+    }, 850);
     return () => window.clearTimeout(fadeTimer);
   }, [phase]);
 
@@ -35,7 +35,7 @@ export const LaunchSplash: React.FC = () => {
     }
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
-    }, 480);
+    }, 320);
     return () => window.clearTimeout(doneTimer);
   }, [phase]);
 
@@ -49,7 +49,7 @@ export const LaunchSplash: React.FC = () => {
     <div
       role="dialog"
       aria-label="Welcome to Meher Special Khoya"
-      className={`no-print fixed inset-0 z-[100] bg-gradient-to-b from-[#0E3F24] via-[#175734] to-[#0B301B] flex flex-col items-center justify-between p-5 sm:p-8 text-center overflow-hidden transition-opacity duration-500 ease-out ${
+      className={`no-print fixed inset-0 z-[100] bg-gradient-to-b from-[#0E3F24] via-[#175734] to-[#0B301B] flex flex-col items-center justify-between p-5 sm:p-8 text-center overflow-hidden transition-opacity duration-300 ease-out ${
         phase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

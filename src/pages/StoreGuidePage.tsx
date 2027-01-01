@@ -95,8 +95,8 @@ export const StoreGuidePage: React.FC = () => {
     'Assalam-o-Alaikum, I want to ask about your products, quality, and payment details.',
   );
 
-  const shareUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}/#/` : '';
+  const websiteLabel = 'Meharkhoya.online';
+  const shareUrl = 'https://meharkhoya.online';
 
   return (
     <div className="bg-[#FFFDF6] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10">
@@ -224,9 +224,14 @@ export const StoreGuidePage: React.FC = () => {
                 <p className="text-lg font-bold text-[#1B4A2E] tabular-nums mt-0.5">
                   {settings.phone}
                 </p>
-                <p className="text-[11px] text-[#5C6B61] mt-1 break-all">
-                  {shareUrl || 'Direct web storefront'}
-                </p>
+                <a
+                  href={shareUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-semibold text-[#16734A] hover:underline mt-1 inline-block"
+                >
+                  {websiteLabel}
+                </a>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">

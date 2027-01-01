@@ -481,14 +481,30 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
               : merged.tcsTransitNotice || DEFAULT_SETTINGS.tcsTransitNotice;
           const normalizedAnnouncement =
             !merged.announcementText ||
-            /Authentic Mehar Products/i.test(merged.announcementText)
+            /Authentic Mehar Products/i.test(merged.announcementText) ||
+            /Local Transport FREE · TCS Rs\. 250\/kg · Cash Payment Available/i.test(
+              merged.announcementText,
+            )
               ? DEFAULT_SETTINGS.announcementText
               : merged.announcementText;
+          const normalizedOwner =
+            !merged.ownerName || /Mehran Ali Mahesar/i.test(merged.ownerName)
+              ? DEFAULT_SETTINGS.ownerName
+              : merged.ownerName;
+          const normalizedAddress =
+            !merged.address ||
+            /Idris|Marble Shop/i.test(merged.address)
+              ? DEFAULT_SETTINGS.address
+              : merged.address;
+          const normalizedAbout = stripLegacyBrand(merged.aboutStory, 'Our shop')
+            .replace(/Mehran Ali Mahesar/gi, 'Sajid Ali Depar');
 
           setSettings({
             ...merged,
             brandIdentity: cleanBrand || DEFAULT_SETTINGS.brandIdentity,
-            aboutStory: stripLegacyBrand(merged.aboutStory, 'Our shop'),
+            ownerName: normalizedOwner,
+            address: normalizedAddress,
+            aboutStory: normalizedAbout,
             announcementText: normalizedAnnouncement,
             localTransportFee: normalizedLocalFee,
             localTransportInstructions: normalizedLocalInstructions,

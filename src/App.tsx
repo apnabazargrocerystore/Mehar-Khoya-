@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
@@ -13,18 +13,74 @@ import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { WhatsAppOrderModal } from './components/WhatsAppOrderModal';
 import { LaunchSplash } from './components/LaunchSplash';
 import { HomePage } from './pages/HomePage';
-import { CatalogPage } from './pages/CatalogPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { OrderSuccessPage } from './pages/OrderSuccessPage';
-import { TrackOrderPage } from './pages/TrackOrderPage';
-import { AboutPage, ContactPage, FaqPage, PolicyPage } from './pages/InfoPages';
-import { AuthPage, MyOrdersPage, ProfilePage } from './pages/AccountPages';
-import { SplashScreenPage, OnboardingPage } from './pages/SplashOnboardingPages';
-import { AddressesPage, NotificationsPage, WishlistPage } from './pages/AccountExtrasPages';
-import { StoreGuidePage } from './pages/StoreGuidePage';
-import { AdminDashboard } from './pages/AdminDashboard';
+
+// Lazy-load secondary & admin pages so the initial Home Page bundle loads fast
+const CatalogPage = lazy(() =>
+  import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage })),
+);
+const ProductDetailPage = lazy(() =>
+  import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })),
+);
+const CartPage = lazy(() =>
+  import('./pages/CartPage').then((m) => ({ default: m.CartPage })),
+);
+const CheckoutPage = lazy(() =>
+  import('./pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })),
+);
+const OrderSuccessPage = lazy(() =>
+  import('./pages/OrderSuccessPage').then((m) => ({ default: m.OrderSuccessPage })),
+);
+const TrackOrderPage = lazy(() =>
+  import('./pages/TrackOrderPage').then((m) => ({ default: m.TrackOrderPage })),
+);
+const AboutPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.AboutPage })),
+);
+const ContactPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.ContactPage })),
+);
+const FaqPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.FaqPage })),
+);
+const PolicyPage = lazy(() =>
+  import('./pages/InfoPages').then((m) => ({ default: m.PolicyPage })),
+);
+const AuthPage = lazy(() =>
+  import('./pages/AccountPages').then((m) => ({ default: m.AuthPage })),
+);
+const MyOrdersPage = lazy(() =>
+  import('./pages/AccountPages').then((m) => ({ default: m.MyOrdersPage })),
+);
+const ProfilePage = lazy(() =>
+  import('./pages/AccountPages').then((m) => ({ default: m.ProfilePage })),
+);
+const SplashScreenPage = lazy(() =>
+  import('./pages/SplashOnboardingPages').then((m) => ({ default: m.SplashScreenPage })),
+);
+const OnboardingPage = lazy(() =>
+  import('./pages/SplashOnboardingPages').then((m) => ({ default: m.OnboardingPage })),
+);
+const AddressesPage = lazy(() =>
+  import('./pages/AccountExtrasPages').then((m) => ({ default: m.AddressesPage })),
+);
+const NotificationsPage = lazy(() =>
+  import('./pages/AccountExtrasPages').then((m) => ({ default: m.NotificationsPage })),
+);
+const WishlistPage = lazy(() =>
+  import('./pages/AccountExtrasPages').then((m) => ({ default: m.WishlistPage })),
+);
+const StoreGuidePage = lazy(() =>
+  import('./pages/StoreGuidePage').then((m) => ({ default: m.StoreGuidePage })),
+);
+const AdminDashboard = lazy(() =>
+  import('./pages/AdminDashboard').then((m) => ({ default: m.AdminDashboard })),
+);
+
+const PageLoader: React.FC = () => (
+  <div className="min-h-[50vh] flex items-center justify-center px-4 py-16">
+    <div className="w-8 h-8 rounded-full border-2 border-[#E5D3AD] border-t-[#16734A] animate-spin" />
+  </div>
+);
 
 const ToastBanner: React.FC = () => {
   const { toast } = useStore();
@@ -55,7 +111,9 @@ const StorefrontRouter: React.FC = () => {
   if (route.page === 'splash') {
     return (
       <>
-        <SplashScreenPage />
+        <Suspense fallback={<PageLoader />}>
+          <SplashScreenPage />
+        </Suspense>
         <ToastBanner />
       </>
     );
@@ -63,7 +121,9 @@ const StorefrontRouter: React.FC = () => {
   if (route.page === 'onboarding') {
     return (
       <>
-        <OnboardingPage />
+        <Suspense fallback={<PageLoader />}>
+          <OnboardingPage />
+        </Suspense>
         <ToastBanner />
       </>
     );
@@ -149,7 +209,9 @@ const StorefrontRouter: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#FFFDF6] text-[#20251F]">
       <LaunchSplash />
       <Header />
-      <main className="flex-1 pb-20 lg:pb-0">{content}</main>
+      <main className="flex-1 pb-20 lg:pb-0">
+        <Suspense fallback={<PageLoader />}>{content}</Suspense>
+      </main>
       <Footer />
       <CartDrawer />
       <WhatsAppOrderModal />

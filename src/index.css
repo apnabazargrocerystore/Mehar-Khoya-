@@ -58,13 +58,13 @@
 
 .animate-splash-progress {
   transform-origin: left center;
-  animation: splashProgress 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashProgress 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes splashReveal {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(8px) scale(0.98);
   }
   100% {
     opacity: 1;
@@ -73,7 +73,7 @@
 }
 
 .animate-splash-reveal {
-  animation: splashReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splashReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

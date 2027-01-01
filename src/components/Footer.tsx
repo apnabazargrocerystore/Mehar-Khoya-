@@ -25,12 +25,21 @@ export const Footer: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[#6B4A58]">
           <span className="inline-flex items-center gap-1 font-medium">
             <MapPin className="w-3.5 h-3.5 text-[#D4145A]" />
-            <span>Bypass Road, Mehar, Sindh</span>
+            <span>Near CNG Pump, Bypass Road, Mehar, Sindh</span>
           </span>
           <span className="text-[#D99BB3]" aria-hidden="true">•</span>
           <span className="font-semibold text-[#1B4A2E]">
-            Local Transport {settings.localTransportFee === 0 ? 'FREE' : `Rs. ${settings.localTransportFee}`} · TCS Rs. {settings.tcsFee}/kg · Cash Payment
+            Mehar Khoya Special · Online Delivery {settings.localTransportFee === 0 ? 'FREE' : `Rs. ${settings.localTransportFee}`} · TCS Rs. {settings.tcsFee}/kg
           </span>
+          <span className="text-[#D99BB3]" aria-hidden="true">•</span>
+          <a
+            href="https://meharkhoya.online"
+            target="_blank"
+            rel="noreferrer"
+            className="font-bold text-[#B8104E] hover:underline"
+          >
+            Meharkhoya.online
+          </a>
         </div>
 
         <a

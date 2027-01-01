@@ -53,6 +53,17 @@ export const HomePage: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [sliderPaused, TOTAL_HERO_SLIDES]);
 
+  // Preload secondary hero slides in the background after initial paint
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      HERO_SLIDES.slice(1).forEach((slide) => {
+        const img = new Image();
+        img.src = slide.src;
+      });
+    }, 1500);
+    return () => window.clearTimeout(id);
+  }, []);
+
   const activeProducts = products.filter((p) => p.isActive !== false);
   const filteredProducts =
     showcaseFilter === 'all'
@@ -152,6 +163,7 @@ export const HomePage: React.FC = () => {
                 src={HERO_SLIDES[heroSlide].src}
                 alt={HERO_SLIDES[heroSlide].alt}
                 fallbackTitle={HERO_SLIDES[heroSlide].alt}
+                priority={heroSlide === 0}
                 className="w-full h-full object-contain"
               />
             </div>
